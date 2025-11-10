@@ -1,0 +1,8 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixin" as *;
+
+h2 {
+  @include mText($main-green-400, $font-5xl, $font-bold, uppercase);
+  text-align: center;
+  margin: $s-5 0;
+}

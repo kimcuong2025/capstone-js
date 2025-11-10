@@ -1,0 +1,130 @@
+@use "./variables" as *;
+
+@mixin mobile {
+  @media (max-width: #{$mobile-width + 0.0625rem}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$tablet-width + 0.0625rem}) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: #{$laptop-width + 0.0625rem}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (max-width: #{$desktop-width + 0.0625rem}) {
+    @content;
+  }
+}
+
+@mixin mText(
+  $color: $black,
+  $size: $font-base,
+  $weight: $font-regular,
+  $transform: none
+) {
+  color: $color;
+  font-size: $size;
+  font-weight: $weight;
+  text-transform: $transform;
+}
+
+@mixin mButton(
+  $color: $main-green-100,
+  $size: $font-base,
+  $weight: $font-regular,
+  $transform: none,
+  $bg-color: $main-green-400,
+  $pad: $s-3,
+  $border: 1px solid $main-green-400,
+  $radius: $s-2,
+  $transition: all 0.25s,
+  $hv-color: $white,
+  $hv-bg-color: $sub-brown-400,
+  $hv-border: 1px solid $sub-brown-400
+) {
+  @include mText($color, $size, $weight, $transform);
+  background-color: $bg-color;
+  padding: $pad;
+  border: $border;
+  border-radius: $radius;
+  cursor: pointer;
+  transition: $transition;
+
+  i {
+    color: $color;
+    transition: $transition;
+  }
+
+  &:hover {
+    color: $hv-color;
+    background-color: $hv-bg-color;
+    border: $hv-border;
+
+    i {
+      color: $hv-color;
+    }
+  }
+}
+
+@mixin mInput(
+  $pad: $s-3,
+  $border: 1px solid $main-green-400,
+  $radius: null,
+  $transition: all 0.25s,
+  $outline: none,
+  $shadow: 0 0 0 1px $main-green-400
+) {
+  padding: $pad;
+  border: $border;
+  border-radius: $radius;
+  transition: $transition;
+
+  &:focus {
+    outline: $outline;
+    box-shadow: $shadow;
+  }
+}
+
+@mixin mSelect(
+  $pad: $s-3,
+  $border: 1px solid $main-green-400,
+  $radius: null,
+  $transition: all 0.25s,
+  $outline: none,
+  $shadow: 0 0 0 1px $main-green-400,
+  $appear: none,
+  $cursor: pointer
+) {
+  @include mInput($pad, $border, $radius, $transition, $outline, $shadow);
+  appearance: $appear;
+  cursor: $cursor;
+}
+
+@mixin mFlex($align, $justify) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin mGrid(
+  $column: repeat(2, 1fr),
+  $row: auto,
+  $gap: $s-4,
+  $align: start,
+  $justify: center
+) {
+  display: grid;
+  grid-template-columns: $column;
+  grid-template-rows: $row;
+  gap: $gap;
+  align-items: $align;
+  justify-content: $justify;
+}

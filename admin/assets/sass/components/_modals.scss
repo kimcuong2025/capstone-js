@@ -1,0 +1,87 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixin" as *;
+
+.modal {
+  .modal-dialog {
+    max-width: 45rem;
+
+    .modal-content {
+      .modal-header {
+        padding: $s-5;
+
+        .modal-title {
+          @include mText($main-green-400, $font-2xl, $font-bold, uppercase);
+        }
+      }
+
+      .modal-body {
+        @include mGrid($gap: $s-5);
+        padding: $s-5;
+
+        div {
+          p {
+            @include mText($color: $main-green-300, $weight: $font-semibold);
+            margin: $s-4 0 $s-1 0;
+
+            &:first-of-type {
+              margin-top: 0;
+            }
+          }
+
+          .validation {
+            @include mText($color: $red);
+            margin: 0;
+          }
+
+          input {
+            @include mInput(
+              $border: 1px solid $main-green-300,
+              $shadow: 0 0 0 1px $main-green-300
+            );
+            width: 100%;
+          }
+
+          textarea {
+            @include mInput(
+              $border: 1px solid $main-green-300,
+              $shadow: 0 0 0 1px $main-green-300
+            );
+            width: 100%;
+          }
+
+          select {
+            @include mSelect(
+              $border: 1px solid $main-green-300,
+              $shadow: 0 0 0 1px $main-green-300
+            );
+            width: 100%;
+          }
+        }
+
+        .col-span-2 {
+          grid-column: 1 / span 2;
+        }
+      }
+
+      .modal-footer {
+        button {
+          padding: $s-2 $s-3;
+        }
+      }
+    }
+  }
+
+  @include mobile {
+    .modal-dialog {
+      .modal-content {
+        .modal-body {
+          grid-template-columns: repeat(1, 1fr);
+
+          .col-span-2 {
+            grid-column: 1 / span 1;
+          }
+        }
+      }
+    }
+  }
+}
