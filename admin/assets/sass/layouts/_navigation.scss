@@ -1,0 +1,55 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixin" as *;
+
+nav {
+  background-color: $main-green-400;
+
+  .nav__header {
+    @include mFlex(center, space-between);
+    padding: $s-5 0;
+
+    .nav__left {
+      @include mFlex(center, center);
+
+      a {
+        @include mFlex(center, center);
+        flex-direction: column;
+        text-decoration: none;
+        margin-right: $s-8;
+        cursor: pointer;
+
+        i {
+          @include mText($main-green-100, $font-5xl, null, null);
+          margin-bottom: $s-1;
+          transition: all 0.25s;
+        }
+        p {
+          @include mText(
+            $main-green-100,
+            $font-base,
+            $font-semibold,
+            uppercase
+          );
+          margin-bottom: 0;
+          transition: all 0.25s;
+        }
+
+        &:hover {
+          color: $sub-brown-50;
+
+          i,
+          p {
+            color: $sub-brown-50;
+          }
+        }
+      }
+    }
+
+    .nav__right {
+      @extend .nav__left;
+      a {
+        margin-right: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixin" as *;
+
+.function-bar {
+  @include mGrid(auto 1fr auto, auto, $s-8, center, center);
+  grid-template-areas: "button search select";
+  margin-bottom: $s-5;
+  width: 100%;
+
+  button {
+    grid-area: button;
+  }
+
+  .search-bar {
+    @include mFlex(center, null);
+    grid-area: search;
+    position: relative;
+    width: 100%;
+
+    input {
+      @include mInput($pad: $s-3 $s-3 $s-3 $s-9, $radius: $s-2);
+      width: 100%;
+    }
+
+    i {
+      @include mText($color: $main-green-400, $weight: null);
+      position: absolute;
+      left: $s-3;
+    }
+  }
+
+  .select-bar {
+    @include mFlex(null, null);
+    position: relative;
+    grid-area: select;
+
+    select {
+      @include mSelect($pad: $s-3 $s-9 $s-3 $s-3, $radius: $s-2);
+    }
+
+    i {
+      @include mText($color: $main-green-400, $weight: null);
+      position: absolute;
+      align-self: center;
+      right: $s-3;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "button select"
+      "search search";
+    gap: $s-4;
+
+    button {
+      justify-self: start;
+    }
+
+    .select-bar {
+      justify-self: end;
+      align-self: stretch;
+    }
+  }
+}

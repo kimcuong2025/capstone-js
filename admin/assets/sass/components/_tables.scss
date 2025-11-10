@@ -1,0 +1,82 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixin" as *;
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  table {
+    text-align: center;
+    // table-layout: auto;
+    height: 5rem;
+    width: auto;
+    border-collapse: collapse;
+    margin-bottom: $s-10;
+    border: 1px solid $main-green-400;
+
+    thead {
+      tr {
+        height: 5rem;
+        th {
+          @include mText($main-green-100, $font-1xl, $font-bold, uppercase);
+          background-color: $main-green-400;
+          padding: $s-2 $s-4;
+          border-left: 1px solid $white;
+
+          &:first-of-type {
+            border-left: none;
+          }
+
+          &:nth-child(8) {
+            min-width: 9.5rem;
+          }
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        background-color: $sub-brown-50;
+        &:nth-child(even) {
+          background-color: $main-green-50;
+        }
+        td {
+          @include mText();
+          padding: $s-2 $s-4;
+
+          &:nth-of-type(2) {
+            @include mText($transform: capitalize);
+          }
+
+          img {
+            width: 5rem;
+          }
+
+          button {
+            white-space: nowrap;
+            padding: $s-2;
+          }
+        }
+      }
+    }
+
+    @include tablet {
+      thead {
+        tr {
+          th {
+            font-size: $font-base;
+            padding: $s-2;
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          td {
+            padding: $s-2;
+          }
+        }
+      }
+    }
+  }
+}

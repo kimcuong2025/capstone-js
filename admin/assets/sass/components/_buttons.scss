@@ -1,0 +1,40 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixin" as *;
+
+.button--primary {
+  @include mButton();
+}
+
+.button--secondary {
+  @include mButton(
+    $color: $main-green-50,
+    $bg-color: $main-green-300,
+    $pad: $s-2 $s-3,
+    $border: 1px solid $main-green-300,
+    $hv-bg-color: $main-green-400,
+    $hv-border: 1px solid $main-green-400
+  );
+}
+
+.button--sub {
+  @include mButton(
+    $color: $sub-green-400,
+    $bg-color: $sub-green-100,
+    $pad: $s-2 $s-3,
+    $border: 1px solid $sub-green-100,
+    $hv-color: $sub-green-400,
+    $hv-bg-color: $sub-green-200,
+    $hv-border: 1px solid $sub-green-200
+  );
+}
+
+.button--danger {
+  @include mButton(
+    $color: $sub-brown-50,
+    $bg-color: $sub-brown-300,
+    $pad: $s-2 $s-3,
+    $border: 1px solid $sub-brown-300,
+    $hv-bg-color: $sub-brown-400,
+    $hv-border: 1px solid $sub-brown-400
+  );
+}

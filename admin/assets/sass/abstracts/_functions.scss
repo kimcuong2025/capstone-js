@@ -1,0 +1,60 @@
+// BASE VARIABLE
+$i: 0;
+
+// LIST SIZES
+$list-size: 0.25rem, 0.5rem, 0.75rem, 1rem, 1.25rem, 1.5rem, 1.75rem, 2rem,
+  2.25rem, 2.5rem, 2.75rem, 3rem, 3.25rem, 3.5rem, 3.75rem, 4rem;
+
+@each $size in $list-size {
+  // MARGIN
+  .m-#{$i} {
+    margin: $size;
+  }
+  .mx-#{$i} {
+    margin-left: $size;
+    margin-right: $size;
+  }
+  .my-#{$i} {
+    margin-top: $size;
+    margin-bottom: $size;
+  }
+  .mt-#{$i} {
+    margin-top: $size;
+  }
+  .mb-#{$i} {
+    margin-bottom: $size;
+  }
+  .mr-#{$i} {
+    margin-right: $size;
+  }
+  .ml-#{$i} {
+    margin-left: $size;
+  }
+
+  // PADDING
+  .p-#{$i} {
+    padding: $size;
+  }
+  .px-#{$i} {
+    padding-left: $size;
+    padding-right: $size;
+  }
+  .py-#{$i} {
+    padding-top: $size;
+    padding-bottom: $size;
+  }
+  .pt-#{$i} {
+    padding-top: $size;
+  }
+  .pb-#{$i} {
+    padding-bottom: $size;
+  }
+  .pr-#{$i} {
+    padding-right: $size;
+  }
+  .pl-#{$i} {
+    padding-left: $size;
+  }
+
+  $i: $i + 1;
+}
